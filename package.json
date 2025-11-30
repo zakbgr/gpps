@@ -1,0 +1,37 @@
+{
+  "name": "med-internship-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
+    "format": "prettier --write src/"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.4.0",
+    "@fortawesome/free-solid-svg-icons": "^6.4.0",
+    "@fortawesome/vue-fontawesome": "^3.1.2",
+    "@fullcalendar/daygrid": "^6.1.8",
+    "@fullcalendar/interaction": "^6.1.8",
+    "@fullcalendar/vue3": "^6.1.8",
+    "axios": "^1.13.2",
+    "date-fns": "^2.30.0",
+    "pinia": "^2.1.0",
+    "v-calendar": "^3.0.0",
+    "vue": "^3.3.0",
+    "vue-router": "^4.2.0",
+    "vue-toastification": "^2.0.0-rc.5",
+    "zod": "^3.21.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.2.0",
+    "@vue/eslint-config-prettier": "^8.0.0",
+    "eslint": "^8.42.0",
+    "eslint-plugin-vue": "^9.15.0",
+    "prettier": "^3.0.0",
+    "sass": "^1.54.0",
+    "vite": "^4.3.0"
+  }
+}

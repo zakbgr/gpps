@@ -1,0 +1,46 @@
+// Modern Sass using @use instead of @import
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Global styles
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: $font-family-primary;
+  font-size: 16px;
+  line-height: $leading-normal;
+  color: $text-color;
+}
+
+body {
+  background: $background-light;
+  min-height: 100vh;
+}
+
+// Utility classes
+.container {
+  max-width: $page-max-width;
+  margin: 0 auto;
+  padding: 0 $page-padding;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+// Responsive utilities
+@include respond-to('sm') {
+  .sm\:hidden { display: none; }
+}
+
+@include respond-to('md') {
+  .md\:hidden { display: none; }
+}
+
+@include respond-to('lg') {
+  .lg\:hidden { display: none; }
+}

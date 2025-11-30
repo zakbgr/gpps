@@ -1,0 +1,193 @@
+@import 'variables';
+@import 'mixins';
+
+// Base Components
+.base-button {
+  @include button-base;
+  
+  &--medical {
+    @include button-variant($medical, $white, $medical-dark);
+  }
+  
+  &--outline {
+    background: transparent;
+    border: 1px solid $primary;
+    color: $primary;
+    
+    &:hover:not(:disabled) {
+      background: $primary;
+      color: $white;
+    }
+  }
+  
+  &--loading {
+    position: relative;
+    color: transparent;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.base-input {
+  @include form-control;
+  
+  &--error {
+    border-color: $danger;
+    
+    &:focus {
+      border-color: $danger;
+    }
+  }
+  
+  &--success {
+    border-color: $success;
+    
+    &:focus {
+      border-color: $success;
+    }
+  }
+}
+
+.base-table {
+  @extend .table;
+  
+  &--striped {
+    @extend .table-striped;
+  }
+  
+  &--hover {
+    @extend .table-hover;
+  }
+}
+
+// Layout Components
+.app-header {
+  @extend .header;
+}
+
+.app-sidebar {
+  background: $white;
+  box-shadow: $shadow-md;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  z-index: $z-fixed;
+  
+  &__nav {
+    padding: $spacing-lg 0;
+  }
+  
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-md $spacing-lg;
+    color: $text;
+    text-decoration: none;
+    transition: background $transition-base;
+    
+    &:hover, &--active {
+      background: $medical;
+      color: $white;
+      text-decoration: none;
+    }
+    
+    i {
+      font-size: $font-size-lg;
+      width: 20px;
+      text-align: center;
+    }
+  }
+}
+
+// Shared Components
+.file-uploader {
+  border: 2px dashed $border;
+  border-radius: $border-radius-md;
+  padding: $spacing-xl;
+  text-align: center;
+  transition: border-color $transition-base;
+  cursor: pointer;
+  
+  &:hover {
+    border-color: $medical;
+  }
+  
+  &--dragover {
+    border-color: $medical;
+    background: rgba($medical, 0.05);
+  }
+  
+  &__icon {
+    font-size: 3rem;
+    color: $medical;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__input {
+    display: none;
+  }
+}
+
+.search-filters {
+  @extend .filters;
+  
+  &__row {
+    @extend .filter-row;
+  }
+}
+
+.status-badge {
+  @extend .status-badge;
+}
+
+.calendar-view {
+  @extend .calendar-container;
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+// Responsive adjustments
+@include mobile {
+  .app-sidebar {
+    transform: translateX(-100%);
+    transition: transform $transition-base;
+    
+    &--open {
+      transform: translateX(0);
+    }
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+}
+
+// Dark mode support (optional)
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1a1a;
+    --text: #ffffff;
+    --text-light: #cccccc;
+    --border: #444444;
+  }
+}
